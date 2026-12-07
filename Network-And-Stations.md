@@ -173,18 +173,25 @@ bundle exec jekyll build
 - 搜索索引里有新站；
 - 移动端没有横向溢出（地图本身允许在容器内横向滚动）。
 
-## 可视化编辑
+## 路网工作台（本地工具）
 
-`/network/editor/` 是贡献者用的路网编辑器：
+路网编辑器不再作为站点页面发布。它放在仓库的 `tools/` 目录里，直接双击 `tools/network-editor.html` 打开。`tools/` 已加入 `_config.yml` 的 `exclude`，不会进入构建结果，也不会出现在导航、搜索或 sitemap 中。
 
-- 直接读取 `assets/data/network.json`；
-- 拖动站点圆点修改 `map.x` / `map.y`；
-- 拖动站名修改 `label_dx` / `label_dy`；
-- 点击线路可查看/编辑 SVG `path`；
-- 导出站点或线路 YAML，手动粘贴回仓库。
+工作台能做的事：
 
-它不会写服务器、提交仓库或自动发布。编辑结果只存在当前浏览器，刷新会丢失。
+- 打开时载入 `tools/seed-data.js` 里的路网快照，也可以点「导入 network.json」读取构建后的数据，或导入上次下载的草稿 JSON；
+- 拖动站点圆点修改 `map.x` / `map.y`，拖动站名修改 `label_dx` / `label_dy`；
+- 选中线路后，拖动线段中点的小圆插入弯点，拖动方形弯点调整线路走向，右键或双击弯点删除；
+- 曲线路径（含 `C` 命令）不能直接拖弯点，点「展开曲线为折线」后再编辑；
+- 在车站检查器里勾选「所属线路」，把车站接入该线最近的一段；取消勾选会同时移除线路上的站点节点；
+- 新增车站，导出站点/线路 YAML，或下载完整草稿 JSON。
 
-改完后，把导出的 `map` 粘贴到 `_stations/*.md`，把 `path` 粘贴到 `_data/network.yml`，再按本页的步骤检查路网、计算器与搜索。
+它不会写服务器、提交仓库或自动发布。编辑结果只存在当前浏览器，刷新会丢失，所以改完先下载 JSON 或复制 YAML。
 
-这个页面设置了 `noindex`，不进入顶部导航、搜索和 sitemap，只从 `/network/` 的「贡献者工具」进入。
+写回仓库时：
+
+- 站点 `map`、`line_ids` 写回 `_stations/*.md`；
+- 线路 `path`、`stations` 写回 `_data/network.yml`；
+- 再按本页前面的步骤检查路网、计算器和搜索。
+
+`tools/seed-data.js` 是构建后 `assets/data/network.json` 的快照。路网数据改动后，可以重新从 `_site/assets/data/network.json` 生成它，或者直接导入最新的 `network.json`。
