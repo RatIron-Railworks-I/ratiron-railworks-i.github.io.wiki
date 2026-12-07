@@ -172,3 +172,19 @@ bundle exec jekyll build
 - `/guide/` 起点/终点都有新站；
 - 搜索索引里有新站；
 - 移动端没有横向溢出（地图本身允许在容器内横向滚动）。
+
+## 可视化编辑
+
+`/network/editor/` 是贡献者用的路网编辑器：
+
+- 直接读取 `assets/data/network.json`；
+- 拖动站点圆点修改 `map.x` / `map.y`；
+- 拖动站名修改 `label_dx` / `label_dy`；
+- 点击线路可查看/编辑 SVG `path`；
+- 导出站点或线路 YAML，手动粘贴回仓库。
+
+它不会写服务器、提交仓库或自动发布。编辑结果只存在当前浏览器，刷新会丢失。
+
+改完后，把导出的 `map` 粘贴到 `_stations/*.md`，把 `path` 粘贴到 `_data/network.yml`，再按本页的步骤检查路网、计算器与搜索。
+
+这个页面设置了 `noindex`，不进入顶部导航、搜索和 sitemap，只从 `/network/` 的「贡献者工具」进入。
